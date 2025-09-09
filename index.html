@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installation Troubleshooting Flow</title>
+<style>
+/* ===== Body & Dark Mode ===== */
+body{
+  font-family:Arial,sans-serif;
+  background:#f9f9fb;
+  margin:0;
+  padding:20px;
+  color:#222;
+  transition:background 0.3s,color 0.3s;
+  -webkit-user-select:text !important;
+  -moz-user-select:text !important;
+  -ms-user-select:text !important;
+  user-select:text !important;
+}
+body.dark{background:#121212;color:#eee;}
+
+/* ===== Main Card ===== */
+.main-card{
+  background:#fff;
+  border-radius:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,.10);
+  padding:20px;
+  max-width:800px;
+  margin:18px auto;
+  transition:background 0.3s,color 0.3s;
+}
+body.dark .main-card{
+  background:#1e1e1e;
+  color:#eee;
+  box-shadow:0 6px 20px rgba(0,0,0,.6);
+}
+
+/* ===== Headers ===== */
+h1{font-size:22px;margin-bottom:12px;color:#2b5cff;transition:color 0.3s;}
+body.dark h1{color:#90caf9;}
+
+/* ===== Steps ===== */
+.step{
+  background:#fff;
+  border:1px solid #e6e9fb;
+  border-radius:10px;
+  padding:14px;
+  margin-bottom:14px;
+  position:relative;
+  transition:background 0.3s,color 0.3s,border 0.3s;
+}
+body.dark .step{background:#2c2c2c;border:1px solid #444;}
+.q{font-size:16px;margin-bottom:10px;font-weight:700;color:#0f1724;}
+body.dark .q{color:#eee;}
+
+/* ===== Options Buttons with Gradient Hover ===== */
+.options{display:flex;flex-wrap:wrap;gap:10px;}
+button.opt{
+  flex:1;
+  min-width:160px;
+  padding:10px;
+  border:1px solid #d1d8ff;
+  border-radius:10px;
+  background:#fff;
+  cursor:pointer;
+  transition:.25s;
+  white-space:normal;
+  word-wrap:break-word;
+  box-shadow:0 2px 6px rgba(0,0,0,.1);
+  background-size:200% 200%;
+}
+button.opt:hover{
+  color:#000000 ;
+  box-shadow:0 8px 16px rgba(0,0,0,.3);
+}
+button.opt.selected{
+  background:#2b5cff;
+  color:#fff;
+  border-color:#2b5cff;
+  box-shadow:0 4px 12px rgba(43,92,255,.3);
+}
+body.dark button.opt{background:#3a3a3a;border:1px solid #555;color:#eee;}
+body.dark button.opt.selected{background:#90caf9;color:#000;border-color:#90caf9;box-shadow:0 4px 12px rgba(144,202,249,.3);}
+body.dark button.opt:hover{background:#444;}
+
+
+
+/* ===== Controls ===== */
+.controls{display:flex;gap:8px;align-items:center;margin-top:10px;}
+button.reset{background:#fff;border:1px solid #ffdede;color:#b30000;padding:8px 10px;border-radius:8px;cursor:pointer;transition:.2s;}
+button.reset:hover{background:#b30000;color:#fff;}
+body.dark button.reset{background:#3a1e1e;border:1px solid #b30000;color:#ff9999;}
+
+/* ===== Result & Textarea ===== */
+.result{margin-top:18px;text-align:center;}
+textarea{width:95%;max-width:700px;height:160px;padding:10px;border:1px solid #e6e6e9;border-radius:8px;font-size:14px;background:#fbfbff;resize:vertical;display:block;margin:0 auto;transition:background 0.3s,color 0.3s,border 0.3s;}
+body.dark textarea{background:#1e1e1e;color:#eee;border:1px solid #555;}
+.copy-btn{margin-top:8px;background:#2b5cff;color:#fff;border:none;padding:10px 14px;border-radius:8px;cursor:pointer;transition:.25s;box-shadow:0 2px 6px rgba(43,92,255,.3);}
+.copy-btn:hover{background:#2349d4;box-shadow:0 6px 12px rgba(35,73,212,.4);}
+
+/* ===== Top Actions ===== */
+.top-actions{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:12px;}
+.restart{background:#eef7ff;border:1px solid #cfe3ff;color:#0f3bd6;padding:8px 12px;border-radius:8px;cursor:pointer;transition:.25s;box-shadow:0 2px 6px rgba(15,59,214,.3);}
+.restart:hover{background:#2b5cff;color:#fff;box-shadow:0 6px 12px rgba(43,92,255,.4);}
+body.dark .restart{background:#2a2a2a;border:1px solid #90caf9;color:#90caf9;}
+
+/* ===== Landing Page ===== */
+#landing{max-width:500px;margin:80px auto;text-align:center;background:#fff;padding:30px;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.12);transition:background 0.3s,color 0.3s;}
+body.dark #landing{background:#1e1e1e;color:#eee;box-shadow:0 4px 18px rgba(0,0,0,.6);}
+#landing input{width:90%;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:16px;margin-bottom:12px;transition:background 0.3s,color 0.3s,border 0.3s;}
+body.dark #landing input{background:#2c2c2c;color:#eee;border:1px solid #555;}
+#landing button{margin-top:12px;background:#2b5cff;color:#fff;border:none;padding:10px 14px;border-radius:8px;cursor:pointer;font-size:16px;transition:.25s;}
+#landing button:hover{background:#2349d4;box-shadow:0 6px 12px rgba(35,73,212,.4);}
+
+/* ===== Final Messages ===== */
+.final-box{margin-top:10px;padding:10px;border-radius:8px;font-weight:bold;line-height:1.5;word-wrap:break-word;overflow-wrap:anywhere;}
+.final-solved{background:#e0f8e0;color:#0b7a0b;border:1px solid #b3e6b3;padding:10px 14px;border-radius:8px;}
+.final-escalate{background:#fff5e6;color:#b36000;border:1px solid #ffcc99;padding:10px 14px;border-radius:8px;}
+.final-box div{margin-bottom:6px;}
+.final-box a{color:inherit;text-decoration:underline;word-break:break-word;}
+.final-box a:hover{text-decoration:none;}
+
+/* ===== Dark Mode Switch ===== */
+.switch-container{position:fixed;top:12px;left:12px;display:flex;align-items:center;gap:10px;z-index:999;}
+.switch{position:relative;display:inline-block;width:70px;height:36px;}
+.switch input{opacity:0;width:0;height:0;}
+.slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:#ccc;transition:.4s;border-radius:36px;display:flex;align-items:center;justify-content:space-between;padding:0 6px;box-sizing:border-box;}
+.slider::before{content:"";position:absolute;height:28px;width:28px;left:4px;bottom:4px;background:white;border-radius:50%;transition:.4s;}
+.icon{font-size:16px;pointer-events:none;}
+input:checked + .slider::before{transform:translateX(34px);}
+
+/* ===== Powered By Animated Gradient ===== */
+.powered{text-align:center;margin-top:14px;font-size:16px;font-weight:bold;
+  background: linear-gradient(270deg,#ff0000,#00ffdd,#ff00aa,#ff0000);
+  background-size:600% 600%;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation: gradientFlow 8s ease infinite;
+}
+@keyframes gradientFlow{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+</style>
+</head>
+<body>
+
+<div class="switch-container">
+  <label class="switch">
+    <input type="checkbox" id="darkToggle">
+    <span class="slider">
+      <span class="icon">🌙</span>
+      <span class="icon">☀️</span>
+    </span>
+  </label>
+</div>
+
+<div id="landing">
+  <h1>Welcome</h1>
+  <p>Please fill in all fields to start troubleshooting:</p>
+  <input type="text" id="usernameInput" placeholder="Agent Username">
+  <input type="text" id="customerNameInput" placeholder="Customer Name">
+  <input type="text" id="landlineInput" placeholder="Landline Number">
+  <input type="text" id="mobileInput" placeholder="Mobile Number">
+  <br>
+  <button onclick="startFlow()">Start</button>
+  <div class="powered">Powered by Eslam Ahmed TL : Islam Khaled</div>
+</div>
+
+<div id="flowPage" style="display:none;">
+  <div class="main-card">
+    <div class="top-actions">
+      <h1>Installation Troubleshooting</h1>
+      <div>
+        <button class="restart" id="restartBtn">Restart Flow</button>
+        <button class="restart" id="backBtn">Back to Main Page</button>
+      </div>
+    </div>
+    <div id="flow"></div>
+    <div id="result" class="result" style="display:none;">
+      <h3>Generated Steps Log</h3>
+      <textarea id="logBox" readonly></textarea>
+      <div>
+        <button class="copy-btn" onclick="copyLog()">Copy to Clipboard</button>
+        <button class="copy-btn" onclick="downloadLog()">Download Log</button>
+      </div>
+    </div>
+    <div class="powered">Powered by Eslam Ahmed TL : Islam Khaled</div>
+  </div>
+</div>
+
+<script>
+document.getElementById('darkToggle').addEventListener('change',()=>{
+  document.body.classList.toggle('dark',document.getElementById('darkToggle').checked);
+});
+
+const FLOW = {
+  q1: {
+    text: "Installation visit Dispatch with problem",
+    options: [
+      { label: "No", next: "q2" },
+      { label: "Yes", next: "q3" }
+    ]
+  },
+  q2: {
+    text: "Installation visit Dispatch within SLA?",
+    options: [
+      { 
+        label: "Yes", 
+        endMessage: ["✅ Inform customer: Installation visit Dispatch within SLA"],
+        colorClass: "final-solved"
+      },
+      { 
+        label: "No", 
+        endMessage: [
+          "⚠️ In case of delay create below TT:",
+          "📄 Fixed Voice Complaint -> Escalation -> Installation Exchange Complaint",
+          "🌐 Wiki: https://sp-wiki.te.eg:5443/Pages/Fixed/BSS/FV%20Installation/Installation%20follow%20up.aspx#Normal_Scenario"
+        ],
+        colorClass: "final-escalate"
+      }
+    ]
+  },
+  q3: {
+    text: "Problem?",
+    options: [
+      { label: "Outage 'Tool Down'", next: "q4" },
+      { label: "No Free Active Port", endMessage: [
+          "⚠️ CCA will inform customer no EST SLA",
+          "SR: Fixed Voice SR Follow Up -> Installation Visit Dispatch -> No Free Active Port"
+        ], colorClass: "final-escalate" },
+      { label: "FV Installation - Voice Installation Failed", endMessage: [
+          "⚠️ Should act according normal violated TTs process",
+          "📄 Fixed Voice Complaint -> Escalation -> Installation Exchange Complaint",
+          "🌐 Wiki: https://sp-wiki.te.eg:5443/Pages/Fixed/BSS/FV%20Installation/Installation%20follow%20up.aspx#Normal_Scenario"
+        ], colorClass: "final-escalate" },
+      { label: "Unreachable", endMessage:["📡 Unreachable"], colorClass:"final-escalate" },
+      { label: "Need Address Modification", endMessage:["✏️ Need Address Modification"], colorClass:"final-escalate" },
+      { label: "Refused the visit", endMessage:["🙅 Refused the visit"], colorClass:"final-escalate" }
+    ]
+  },
+  q4: { // سؤال فرعي لـ Outage 'Tool Down'
+    text: "Outage 'Tool Down' within 5 Days?",
+    options: [
+      { label: "Yes", endMessage:["✅ Should follow normal process for SLA (5 Days)"], colorClass:"final-solved" },
+      { label: "No", endMessage:[
+          "⚠️ Should act according normal violated TTs process",
+          "📄 Fixed Voice Complaint -> Escalation -> Installation Exchange Complaint",
+          "🌐 Wiki: https://sp-wiki.te.eg:5443/Pages/Fixed/BSS/FV%20Installation/Installation%20follow%20up.aspx#Normal_Scenario"
+        ], colorClass:"final-escalate" }
+    ]
+  }
+};
+
+let answers={}, sessionData={}, timestamps={};
+
+function startFlow(){
+  const user=document.getElementById("usernameInput").value.trim();
+  const cname=document.getElementById("customerNameInput").value.trim();
+  const landline=document.getElementById("landlineInput").value.trim();
+  const mobile=document.getElementById("mobileInput").value.trim();
+  if(!user||!cname||!landline||!mobile){alert("⚠️ Please fill in all fields!");return;}
+  sessionData={user,cname,landline,mobile};
+  document.getElementById("landing").style.display="none";
+  document.getElementById("flowPage").style.display="block";
+  render();
+}
+
+function buildNodesToRender(){
+  const nodes=[];let cur="q1";
+  while(cur){
+    nodes.push(cur);
+    const ans=answers[cur];if(!ans)break;
+    const choice=FLOW[cur].options.find(o=>o.label===ans);
+    if(!choice)break;
+    if(choice.endMessage)break;
+    cur=choice.next;
+  }
+  return nodes;
+}
+
+function pruneAnswersToCurrentPath(){
+  const nodes=buildNodesToRender();
+  Object.keys(answers).forEach(k=>{if(!nodes.includes(k)){delete answers[k]; delete timestamps[k];}});
+}
+
+const flowDiv=document.getElementById("flow"), resultDiv=document.getElementById("result"), logBox=document.getElementById("logBox");
+
+function render(){
+  flowDiv.innerHTML="";
+  const nodes=buildNodesToRender();
+  nodes.forEach(nodeKey=>{
+    const step=FLOW[nodeKey];
+    const stepDiv=document.createElement("div"); stepDiv.className="step";
+    const q=document.createElement("div"); q.className="q"; q.textContent=step.text; stepDiv.appendChild(q);
+    const opts=document.createElement("div"); opts.className="options";
+    step.options.forEach(opt=>{
+      const btn=document.createElement("button"); btn.className="opt"; btn.textContent=opt.label;
+      if(answers[nodeKey]===opt.label) btn.classList.add("selected");
+      btn.onclick=()=>{
+        answers[nodeKey]=opt.label;
+        timestamps[nodeKey]=new Date();
+        pruneAnswersToCurrentPath();
+        render();
+      };
+      opts.appendChild(btn);
+    });
+    stepDiv.appendChild(opts);
+    const controls=document.createElement("div"); controls.className="controls";
+    const resetBtn=document.createElement("button"); resetBtn.className="reset"; resetBtn.textContent="Reset Answer";
+    resetBtn.onclick=()=>{delete answers[nodeKey];delete timestamps[nodeKey];pruneAnswersToCurrentPath();render();};
+    controls.appendChild(resetBtn); stepDiv.appendChild(controls);
+
+    // Final Messages
+    if(answers[nodeKey]){
+      const choice=step.options.find(o=>o.label===answers[nodeKey]);
+      if(choice && choice.endMessage){
+        const finalMsg=document.createElement("div");
+        finalMsg.className="final-box "+(choice.colorClass||"final-solved");
+        if(Array.isArray(choice.endMessage)){
+          choice.endMessage.forEach(msg=>{
+            const msgLine=document.createElement("div");
+            const linkified=msg.replace(/(https?:\/\/[^\s]+)/g,'<a href="$1" target="_blank">$1</a>');
+            msgLine.innerHTML=linkified;
+            finalMsg.appendChild(msgLine);
+          });
+        } else finalMsg.innerHTML=choice.endMessage;
+        stepDiv.appendChild(finalMsg);
+      }
+    }
+
+    flowDiv.appendChild(stepDiv);
+  });
+  updateLog();
+}
+
+function updateLog(){
+  const logLines=[];
+  if(Object.keys(sessionData).length){
+    logLines.push(`👤 Agent: ${sessionData.user}`);
+    logLines.push(`🧑 Customer: ${sessionData.cname}`);
+    logLines.push(`☎️ Landline: ${sessionData.landline}`);
+    logLines.push(`📱 Mobile: ${sessionData.mobile}`);
+    logLines.push("────────────────────────────");
+  }
+  const nodes=buildNodesToRender();
+  nodes.forEach(node=>{
+    if(answers[node]){
+      const ts = timestamps[node] ? timestamps[node].toLocaleString() : "";
+      logLines.push(`${ts} → ${FLOW[node].text} → ${answers[node]}`);
+    }
+    const choice=FLOW[node].options.find(o=>o.label===answers[node]);
+    if(choice && choice.endMessage){
+      logLines.push("---- Final Message ----");
+      if(Array.isArray(choice.endMessage)) logLines.push(...choice.endMessage);
+      else logLines.push(choice.endMessage);
+    }
+  });
+  logBox.value=logLines.join("\n");
+  resultDiv.style.display=logLines.length?"block":"none";
+}
+
+function copyLog(){logBox.select();document.execCommand("copy");alert("Steps copied!");}
+function downloadLog(){
+  const now=new Date(),date=now.toISOString().split("T")[0],time=now.toTimeString().split(" ")[0].replace(/:/g,"-");
+  const safeCustomer=(sessionData.cname||"Customer").replace(/\s+/g,"_"),safeMobile=(sessionData.mobile||"Mobile").replace(/\s+/g,"_");
+  const fileName=`troubleshooting_log_${safeCustomer}_${safeMobile}_${date}_${time}.txt`;
+  const blob=new Blob([logBox.value],{type:"text/plain"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url; a.download=fileName; a.click(); URL.revokeObjectURL(url);
+}
+
+document.getElementById("restartBtn").onclick=()=>{answers={};timestamps={};render();};
+document.getElementById("backBtn").onclick=()=>{
+  document.getElementById("usernameInput").value=sessionData.user||"";
+  document.getElementById("customerNameInput").value=sessionData.cname||"";
+  document.getElementById("landlineInput").value=sessionData.landline||"";
+  document.getElementById("mobileInput").value=sessionData.mobile||"";
+  document.getElementById("flowPage").style.display="none";
+  document.getElementById("landing").style.display="block";
+};
+
+/* ===== DevTools + Right Click Protection ===== */
+document.addEventListener("contextmenu", e=>{e.preventDefault();alert("🚫 Right-click is disabled!");});
+(function(){
+  let devtoolsOpen=false;
+  const threshold=160;
+  function detectDevTools(){
+    const widthDiff=window.outerWidth-window.innerWidth;
+    const heightDiff=window.outerHeight-window.innerHeight;
+    if(widthDiff>threshold||heightDiff>threshold){
+      if(!devtoolsOpen){devtoolsOpen=true;alert("🚨 DevTools detected!");window.location.reload();}
+    } else devtoolsOpen=false;
+  }
+  const devtools=new Image();
+  Object.defineProperty(devtools,'id',{get:function(){window.location.reload();}});
+  console.log('%c',devtools);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='F12'||(e.ctrlKey&&e.shiftKey&&['I','C','J'].includes(e.key))||(e.ctrlKey&&e.key==='u')){e.preventDefault(); window.location.reload();}
+  });
+  setInterval(detectDevTools,1000);
+})();
+</script>
+</body>
+</html>
