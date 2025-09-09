@@ -196,63 +196,96 @@ document.getElementById('darkToggle').addEventListener('change',()=>{
   document.body.classList.toggle('dark',document.getElementById('darkToggle').checked);
 });
 
-const FLOW = {
-  q1: {
-    text: "Installation visit Dispatch with problem",
-    options: [
-      { label: "No", next: "q2" },
-      { label: "Yes", next: "q3" }
+const FLOW={
+  q1:{
+    text:"Choose type of process",
+    options:[
+      {label:"Installation visit Dispatch", next:"q2"},
+      {label:"Welcome Call TT", next:"qWelcome"}
     ]
   },
-  q2: {
-    text: "Installation visit Dispatch within SLA?",
-    options: [
+  q2:{
+    text:"Installation visit Dispatch with problem",
+    options:[
+      { label:"No", next:"q3" },
+      { label:"Yes", next:"q4" }
+    ]
+  },
+  q3:{
+    text:"Installation visit Dispatch within SLA?",
+    options:[
       { 
-        label: "Yes", 
-        endMessage: ["✅ Inform customer: Installation visit Dispatch within SLA"],
-        colorClass: "final-solved"
+        label:"Yes", 
+        endMessage:["✅ Inform customer: Installation visit Dispatch within SLA"],
+        colorClass:"final-solved"
       },
       { 
-        label: "No", 
-        endMessage: [
+        label:"No", 
+        endMessage:[
           "⚠️ In case of delay create below TT:",
           "📄 Fixed Voice Complaint -> Escalation -> Installation Exchange Complaint",
           "🌐 Wiki: https://sp-wiki.te.eg:5443/Pages/Fixed/BSS/FV%20Installation/Installation%20follow%20up.aspx#Normal_Scenario"
         ],
-        colorClass: "final-escalate"
+        colorClass:"final-escalate"
       }
     ]
   },
-  q3: {
-    text: "Problem?",
-    options: [
-      { label: "Outage 'Tool Down'", next: "q4" },
-      { label: "No Free Active Port", endMessage: [
+  q4:{
+    text:"Problem?",
+    options:[
+      { label:"Outage 'Tool Down'", next:"q5" },
+      { label:"No Free Active Port", endMessage:[
           "⚠️ CCA will inform customer no EST SLA",
           "SR: Fixed Voice SR Follow Up -> Installation Visit Dispatch -> No Free Active Port"
-        ], colorClass: "final-escalate" },
-      { label: "FV Installation - Voice Installation Failed", endMessage: [
+        ], colorClass:"final-escalate" },
+      { label:"FV Installation - Voice Installation Failed", endMessage:[
           "⚠️ Should act according normal violated TTs process",
           "📄 Fixed Voice Complaint -> Escalation -> Installation Exchange Complaint",
           "🌐 Wiki: https://sp-wiki.te.eg:5443/Pages/Fixed/BSS/FV%20Installation/Installation%20follow%20up.aspx#Normal_Scenario"
-        ], colorClass: "final-escalate" },
-      { label: "Unreachable", endMessage:["📡 Unreachable"], colorClass:"final-escalate" },
-      { label: "Need Address Modification", endMessage:["✏️ Need Address Modification"], colorClass:"final-escalate" },
-      { label: "Refused the visit", endMessage:["🙅 Refused the visit"], colorClass:"final-escalate" }
+        ], colorClass:"final-escalate" },
+      { label:"Unreachable", endMessage:["📡 Unreachable"], colorClass:"final-escalate" },
+      { label:"Need Address Modification", endMessage:["✏️ Need Address Modification"], colorClass:"final-escalate" },
+      { label:"Refused the visit", endMessage:["🙅 Refused the visit"], colorClass:"final-escalate" }
     ]
   },
-  q4: { // سؤال فرعي لـ Outage 'Tool Down'
-    text: "Outage 'Tool Down' within 5 Days?",
-    options: [
-      { label: "Yes", endMessage:["✅ Should follow normal process for SLA (5 Days)"], colorClass:"final-solved" },
-      { label: "No", endMessage:[
+  q5:{
+    text:"Outage 'Tool Down' within 5 Days?",
+    options:[
+      { label:"Yes", endMessage:["✅ Should follow normal process for SLA (5 Days)"], colorClass:"final-solved" },
+      { label:"No", endMessage:[
           "⚠️ Should act according normal violated TTs process",
           "📄 Fixed Voice Complaint -> Escalation -> Installation Exchange Complaint",
           "🌐 Wiki: https://sp-wiki.te.eg:5443/Pages/Fixed/BSS/FV%20Installation/Installation%20follow%20up.aspx#Normal_Scenario"
         ], colorClass:"final-escalate" }
     ]
-  }
+  },
+ qWelcome: {
+  text: "Voice service has been installed?",
+  options: [
+    { 
+      label: "Yes",
+      endMessage: [
+        "✅ Close FCC ticket with close code 54 from ADF tool then press Archive Complain",
+        "SR: Fixed Voice SR Follow Up -> Installation -> Welcome Call close code 54",
+        "🌐 Wiki: https://sp-wiki.te.eg:5443/Pages/Fixed/BSS/FCC/Welcome%20Call%20Success%20Scenario.aspx#Sr"
+      ],
+      colorClass: "final-solved"
+    },
+    { 
+      label: "No",
+      endMessage: [
+        "⚠️ Close FCC ticket with close code 5 from ADF tool then press Archive Complain",
+        "Will be informed that a follow up will be done within 24 hours.",
+        "SR: Fixed Voice SR Follow Up -> Installation -> Welcome Call close code 56",
+        "🌐 Wiki: https://sp-wiki.te.eg:5443/Pages/Fixed/BSS/FCC/Welcome%20Call%20Success%20Scenario.aspx#Sr"
+      ],
+      colorClass: "final-escalate"
+    }
+  ]
+}
+
 };
+
 
 let answers={}, sessionData={}, timestamps={};
 
